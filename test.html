@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Registration</title>
+</head>
+<body>
+    <h1>Test User Registration</h1>
+    
+    <div>
+        <h2>Test Data</h2>
+        <p><strong>Default Admin:</strong> admin / admin123</p>
+        <p><strong>Default Examiner:</strong> webdesign_examiner / web123 (Web Design)</p>
+        
+        <button onclick="testLocalStorage()">Test Local Storage</button>
+        <button onclick="clearAllData()">Clear All Data</button>
+    </div>
+
+    <div id="testResults" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;"></div>
+
+    <script>
+        function testLocalStorage() {
+            const results = document.getElementById('testResults');
+            try {
+                const users = JSON.parse(localStorage.getItem('users') || '{}');
+                const exams = JSON.parse(localStorage.getItem('exams') || '{}');
+                
+                results.innerHTML = `
+                    <h3>Local Storage Test Results:</h3>
+                    <p><strong>Users Found:</strong> ${Object.keys(users).length}</p>
+                    <p><strong>Exams Found:</strong> ${Object.keys(exams).length}</p>
+                    <p><strong>Users:</strong> ${JSON.stringify(Object.keys(users))}</p>
+                `;
+            } catch (error) {
+                results.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        function clearAllData() {
+            localStorage.clear();
+            document.getElementById('testResults').innerHTML = '<p style="color: green;">All data cleared!</p>';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examiner Portal - LIMKOKWING UNIVERSITY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-box">
+                    <span>LUCT</span>
+                </div>
+                <div class="logo-text">
+                    <h1>LIMKOKWING UNIVERSITY</h1>
+                    <p>OF CREATIVE TECHNOLOGY - LESOTHO</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="examiner.html" class="active">Examiner</a></li>
+                <li><a href="student.html">Student</a></li>
+            </ul>
+        </nav>
+    </div>
+  </header>
+
+  <!-- Welcome Back Section (shown when user is logged in) -->
+  <section class="auth" id="welcomeSection" style="display: none;">
+    <div class="container">
+      <div class="auth-container">
+        <div class="form-section">
+          <h2>Welcome Back!</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            You are already logged in as <span id="welcomeUserName" style="font-weight: bold; color: var(--primary);"></span>
+          </p>
+          <div class="form-buttons">
+            <button type="button" onclick="goToDashboard()" class="btn-primary">Go to Dashboard</button>
+            <button type="button" onclick="logout()" class="btn-secondary">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Examiner Portal -->
+  <section class="auth" id="examinerPortalSection">
+    <div class="container">
+      <div class="auth-container">
+        <!-- Login Form -->
+        <div class="form-section" id="examinerLoginSection">
+          <h2>Examiner Login</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Access your subject examination panel
+          </p>
+          <form id="examinerLoginForm" autocomplete="off">
+            <div class="form-group">
+              <label for="examinerUsername">Username:</label>
+              <input type="text" id="examinerUsername" required placeholder="Enter examiner username" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="examinerPassword">Password:</label>
+              <input type="password" id="examinerPassword" required placeholder="Enter examiner password" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label for="examinerSubject">Subject:</label>
+              <select id="examinerSubject" required autocomplete="off">
+                <option value="">Select Your Subject</option>
+                <option value="web-design">Web Design</option>
+                <option value="business-management">Business Management</option>
+                <option value="business-communication">Business Communication</option>
+                <option value="algebra-math">Algebra & Mathematics</option>
+                <option value="programming">Programming</option>
+                <option value="computer-applications">Computer Applications</option>
+              </select>
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn-primary">Login as Examiner</button>
+              <button type="button" id="showExaminerRegister" class="btn-secondary">Register as Examiner</button>
+              <a href="index.html" class="btn-secondary" style="text-decoration: none; text-align: center;">Back to Home</a>
+            </div>
+            <div class="forgot-password">
+              <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="form-section" id="examinerRegisterSection" style="display:none;">
+          <h2>Examiner Registration</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Create new examiner account
+          </p>
+          <form id="examinerRegisterForm" autocomplete="off">
+            <div class="form-group">
+              <label for="regExaminerName">Full Name:</label>
+              <input type="text" id="regExaminerName" required placeholder="Enter your full name" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regExaminerEmail">Email:</label>
+              <input type="email" id="regExaminerEmail" required placeholder="Enter your email (must include @)" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regExaminerUsername">Username:</label>
+              <input type="text" id="regExaminerUsername" required placeholder="Choose a username" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regExaminerPassword">Password:</label>
+              <input type="password" id="regExaminerPassword" required placeholder="Create a password (min 6 characters)" minlength="6" autocomplete="new-password">
+              <small style="color: #666;">Password must be at least 6 characters long</small>
+            </div>
+            <div class="form-group">
+              <label for="regExaminerSubject">Subject:</label>
+              <select id="regExaminerSubject" required autocomplete="off">
+                <option value="">Select Your Subject</option>
+                <option value="web-design">Web Design</option>
+                <option value="business-management">Business Management</option>
+                <option value="business-communication">Business Communication</option>
+                <option value="algebra-math">Algebra & Mathematics</option>
+                <option value="programming">Programming</option>
+                <option value="computer-applications">Computer Applications</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regExaminerAddress">Address:</label>
+              <textarea id="regExaminerAddress" placeholder="Enter your address" rows="3" autocomplete="off"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="regExaminerPhone">Phone Number:</label>
+              <input type="tel" id="regExaminerPhone" placeholder="+26650123456 or 50123456" pattern="^(\+?266|0)?[56]\d{7}$" title="Lesotho format: +266 followed by 8 digits starting with 5 or 6" autocomplete="off">
+              <small style="color: #666;">Lesotho format: +26650123456 or 50123456 (must start with 5 or 6)</small>
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn-primary">Register as Examiner</button>
+              <button type="button" id="backToExaminerLogin" class="btn-secondary">Back to Login</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

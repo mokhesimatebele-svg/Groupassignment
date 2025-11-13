@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - LIMKOKWING UNIVERSITY</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-box">
+                    <span>LUCT</span>
+                </div>
+                <div class="logo-text">
+                    <h1>LIMKOKWING UNIVERSITY</h1>
+                    <p>OF CREATIVE TECHNOLOGY - LESOTHO</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="student-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+  </header>
+
+  <!-- Student Dashboard -->
+  <section class="dashboard">
+    <div class="container">
+      <!-- Welcome Section -->
+      <div class="welcome-banner">
+        <div class="welcome-content">
+          <h1 id="studentWelcome">Welcome back!</h1>
+          <p>Course: <span id="studentCourse"></span> | Student ID: <span id="studentID"></span></p>
+          <div class="welcome-stats">
+            <div class="stat-item">
+              <i class="fas fa-file-alt"></i>
+              <span id="availableExamsCount">0</span> Available Exams
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-check-circle"></i>
+              <span id="completedExamsCount">0</span> Completed
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-chart-line"></i>
+              <span id="averageScore">0</span>% Average
+            </div>
+          </div>
+        </div>
+        <div class="notification-bell" onclick="toggleNotifications()">
+          <i class="fas fa-bell"></i>
+          <span class="notification-count" id="notificationCount">0</span>
+        </div>
+      </div>
+
+      <!-- External Resources Section -->
+      <div class="card external-resources">
+        <h2><i class="fas fa-external-link-alt"></i> External Resources</h2>
+        <p>Useful links for your studies and exam preparation</p>
+        <div class="external-links">
+          <a href="https://www.khanacademy.org" target="_blank" class="external-link">
+            <div class="link-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="link-content">
+              <h3>Khan Academy</h3>
+              <p>Free online courses, lessons & practice</p>
+              <span class="link-url">khanacademy.org</span>
+            </div>
+            <i class="fas fa-external-link-alt link-arrow"></i>
+          </a>
+          
+          <a href="https://www.w3schools.com/" target="_blank" class="external-link">
+            <div class="link-icon">
+              <i class="fas fa-laptop"></i>
+            </div>
+            <div class="link-content">
+              <h3>W3school</h3>
+              <p>Digital flashcards and study tools</p>
+              <span class="link-url">w3school.com</span>
+            </div>
+            <i class="fas fa-external-link-alt link-arrow"></i>
+          </a>
+          
+          <a href="https://www.coursera.org" target="_blank" class="external-link">
+            <div class="link-icon">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <div class="link-content">
+              <h3>Coursera</h3>
+              <p>Online courses from top universities</p>
+              <span class="link-url">coursera.org</span>
+            </div>
+            <i class="fas fa-external-link-alt link-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Notifications Panel -->
+      <div class="notifications-panel" id="notificationsPanel" style="display: none;">
+        <div class="panel-header">
+          <h3>Notifications</h3>
+          <button class="btn-icon" onclick="toggleNotifications()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="notifications-list" id="notificationsList">
+          <!-- Notifications will be loaded here -->
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Available Exams -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-rocket"></i> Available Exams</h2>
+            <p>Exams ready for you to take</p>
+          </div>
+          <div id="examList" class="exam-grid">
+            <!-- Exams will be loaded dynamically -->
+          </div>
+        </div>
+
+        <!-- Upcoming Exams -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-calendar-alt"></i> Upcoming Exams</h2>
+            <p>Scheduled exams</p>
+          </div>
+          <div id="upcomingExams" class="exam-list">
+            <!-- Upcoming exams will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card quick-actions">
+          <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+          <div class="action-buttons">
+            <a href="#results" class="action-btn">
+              <i class="fas fa-chart-bar"></i>
+              <span>View Results</span>
+            </a>
+            <a href="profile.html" class="action-btn">
+              <i class="fas fa-user-edit"></i>
+              <span>Update Profile</span>
+            </a>
+            <a href="#history" class="action-btn">
+              <i class="fas fa-history"></i>
+              <span>Exam History</span>
+            </a>
+            <a href="#help" class="action-btn">
+              <i class="fas fa-question-circle"></i>
+              <span>Get Help</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Exam Results -->
+        <div class="card" id="results">
+          <div class="card-header">
+            <h2><i class="fas fa-chart-bar"></i> Recent Exam Results</h2>
+            <a href="#all-results" class="view-all">View All</a>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Exam</th>
+                  <th>Subject</th>
+                  <th>Score</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody">
+                <!-- Results will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Exam History -->
+        <div class="card" id="history">
+          <div class="card-header">
+            <h2><i class="fas fa-history"></i> Exam History</h2>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Exam Title</th>
+                  <th>Subject</th>
+                  <th>Score</th>
+                  <th>Date Taken</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody id="examHistoryBody">
+                <!-- Exam history will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exam Review Modal -->
+  <div id="examReviewModal" class="modal">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h3 id="reviewExamTitle">Exam Review</h3>
+        <span class="close" onclick="closeReviewModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="examReviewContent">
+          <!-- Exam review content will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* External Resources Styles */
+    .external-resources {
+      margin-bottom: 2rem;
+    }
+
+    .external-links {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .external-link {
+      display: flex;
+      align-items: center;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      gap: 1rem;
+    }
+
+    .external-link:hover {
+      background: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .link-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .link-content {
+      flex: 1;
+    }
+
+    .link-content h3 {
+      margin: 0 0 0.25rem 0;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .link-content p {
+      margin: 0 0 0.5rem 0;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .link-url {
+      font-size: 0.8rem;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .link-arrow {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* Responsive Design for External Links */
+    @media (max-width: 768px) {
+      .external-link {
+        padding: 1rem;
+        gap: 0.75rem;
+      }
+
+      .link-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      .link-content h3 {
+        font-size: 1rem;
+      }
+
+      .link-content p {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .external-link {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.25rem;
+      }
+
+      .link-content {
+        text-align: center;
+      }
+    }
+  </style>
+
+  <script>
+    // Student Dashboard functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      loadStudentDashboard();
+      requestNotificationPermission();
+    });
+
+    function loadStudentDashboard() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const results = JSON.parse(localStorage.getItem('results')) || {};
+      const notifications = JSON.parse(localStorage.getItem('notifications')) || {};
+
+      if (currentUser) {
+        // Update welcome section
+        document.getElementById('studentWelcome').textContent = `Welcome back, ${currentUser.name || currentUser.username}!`;
+        document.getElementById('studentCourse').textContent = currentUser.course || 'Not specified';
+        document.getElementById('studentID').textContent = currentUser.studentId || 'Not specified';
+        
+        // Load notifications
+        loadNotifications(currentUser.username);
+        
+        // Load available exams
+        loadAvailableExams(currentUser, exams, results);
+        
+        // Load upcoming exams
+        loadUpcomingExams(exams);
+        
+        // Load exam results
+        loadExamResults(currentUser, exams, results);
+        
+        // Load exam history
+        loadExamHistory(currentUser, exams, results);
+        
+        // Update stats
+        updateDashboardStats(currentUser, exams, results);
+      }
+    }
+
+    function loadNotifications(username) {
+      const notifications = JSON.parse(localStorage.getItem('notifications')) || {};
+      const userNotifications = notifications[username] || [];
+      const unreadCount = userNotifications.filter(n => !n.read).length;
+      
+      document.getElementById('notificationCount').textContent = unreadCount;
+      
+      const notificationsList = document.getElementById('notificationsList');
+      notificationsList.innerHTML = userNotifications.map(notification => `
+        <div class="notification-item ${notification.read ? 'read' : 'unread'}" 
+             onclick="markNotificationRead('${username}', '${notification.id}')">
+          <div class="notification-icon">
+            <i class="fas fa-${getNotificationIcon(notification.type)}"></i>
+          </div>
+          <div class="notification-content">
+            <h4>${notification.title}</h4>
+            <p>${notification.message}</p>
+            <span class="notification-time">${formatTimeAgo(notification.timestamp)}</span>
+          </div>
+        </div>
+      `).join('');
+      
+      if (userNotifications.length === 0) {
+        notificationsList.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-bell-slash"></i>
+            <p>No notifications yet</p>
+          </div>
+        `;
+      }
+    }
+
+    function getNotificationIcon(type) {
+      const icons = {
+        'exam_created': 'file-alt',
+        'exam_reminder': 'clock',
+        'result_available': 'chart-bar',
+        'system': 'info-circle'
+      };
+      return icons[type] || 'bell';
+    }
+
+    function formatTimeAgo(timestamp) {
+      const now = new Date();
+      const time = new Date(timestamp);
+      const diff = now - time;
+      
+      const minutes = Math.floor(diff / 60000);
+      const hours = Math.floor(diff / 3600000);
+      const days = Math.floor(diff / 86400000);
+      
+      if (minutes < 1) return 'Just now';
+      if (minutes < 60) return `${minutes}m ago`;
+      if (hours < 24) return `${hours}h ago`;
+      return `${days}d ago`;
+    }
+
+    function markNotificationRead(username, notificationId) {
+      const notifications = JSON.parse(localStorage.getItem('notifications')) || {};
+      if (notifications[username]) {
+        const notification = notifications[username].find(n => n.id === notificationId);
+        if (notification) {
+          notification.read = true;
+          localStorage.setItem('notifications', JSON.stringify(notifications));
+          loadNotifications(username);
+        }
+      }
+    }
+
+    function toggleNotifications() {
+      const panel = document.getElementById('notificationsPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function loadAvailableExams(currentUser, exams, results) {
+      const examList = document.getElementById('examList');
+      const availableExams = Object.entries(exams).filter(([examId, exam]) => {
+        // Check if exam is active and student hasn't taken it yet
+        const hasTaken = Object.values(results).some(result => 
+          result.examId === examId && result.studentId === currentUser.studentId
+        );
+        return exam.status === 'active' && !hasTaken;
+      });
+      
+      examList.innerHTML = availableExams.map(([examId, exam]) => {
+        const timeRemaining = getTimeRemaining(exam);
+        const isAvailable = timeRemaining > 0;
+        
+        return `
+          <div class="exam-card ${isAvailable ? 'available' : 'upcoming'}">
+            <div class="exam-card-header">
+              <h3>${exam.title}</h3>
+              <span class="exam-status">${isAvailable ? 'Available' : 'Upcoming'}</span>
+            </div>
+            <div class="exam-card-body">
+              <div class="exam-info">
+                <div class="info-item">
+                  <i class="fas fa-book"></i>
+                  <span>${exam.subject}</span>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-clock"></i>
+                  <span>${exam.duration} minutes</span>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-calendar"></i>
+                  <span>${exam.date}</span>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-hourglass-half"></i>
+                  <span>${exam.startTime} - ${exam.endTime}</span>
+                </div>
+              </div>
+              ${isAvailable ? `
+                <div class="exam-actions">
+                  <button class="btn-primary" onclick="startExam('${examId}')">
+                    <i class="fas fa-play"></i> Start Exam
+                  </button>
+                </div>
+              ` : `
+                <div class="exam-notice">
+                  <i class="fas fa-info-circle"></i>
+                  Available from ${exam.startTime} on ${exam.date}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      if (availableExams.length === 0) {
+        examList.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-file-alt"></i>
+            <h3>No exams available</h3>
+            <p>All current exams have been completed or are scheduled for later dates.</p>
+          </div>
+        `;
+      }
+    }
+
+    function loadUpcomingExams(exams) {
+      const upcomingExamsContainer = document.getElementById('upcomingExams');
+      const upcomingExams = Object.values(exams).filter(exam => {
+        const examDateTime = new Date(exam.date + 'T' + exam.startTime);
+        return examDateTime > new Date() && exam.status === 'active';
+      }).slice(0, 3); // Show only 3 upcoming exams
+      
+      upcomingExamsContainer.innerHTML = upcomingExams.map(exam => `
+        <div class="upcoming-exam-item">
+          <div class="exam-date">
+            <div class="date-day">${new Date(exam.date).getDate()}</div>
+            <div class="date-month">${new Date(exam.date).toLocaleString('en-US', { month: 'short' })}</div>
+          </div>
+          <div class="exam-details">
+            <h4>${exam.title}</h4>
+            <p>${exam.subject} • ${exam.startTime} - ${exam.endTime}</p>
+          </div>
+          <div class="exam-time">
+            <i class="fas fa-clock"></i>
+            <span>${exam.duration}m</span>
+          </div>
+        </div>
+      `).join('');
+      
+      if (upcomingExams.length === 0) {
+        upcomingExamsContainer.innerHTML = `
+          <div class="empty-state small">
+            <i class="fas fa-calendar-times"></i>
+            <p>No upcoming exams</p>
+          </div>
+        `;
+      }
+    }
+
+    function loadExamResults(currentUser, exams, results) {
+      const resultsBody = document.getElementById('resultsBody');
+      const studentResults = Object.values(results)
+        .filter(result => result.studentId === currentUser.studentId)
+        .slice(0, 5); // Show only 5 recent results
+      
+      resultsBody.innerHTML = studentResults.map(result => {
+        const exam = exams[result.examId];
+        return `
+          <tr>
+            <td>
+              <div class="exam-info">
+                <div class="exam-title">${exam ? exam.title : 'Unknown Exam'}</div>
+                <div class="exam-subject">${exam ? exam.subject : 'Unknown'}</div>
+              </div>
+            </td>
+            <td>${exam ? exam.subject : 'Unknown'}</td>
+            <td>
+              <div class="score-display">
+                <div class="score-value ${getScoreClass(result.score)}">${result.score}%</div>
+                <div class="score-detail">${result.correctAnswers}/${result.totalQuestions}</div>
+              </div>
+            </td>
+            <td><span class="status-badge status-${result.status.toLowerCase()}">${result.status}</span></td>
+            <td>${new Date(result.submittedAt).toLocaleDateString()}</td>
+            <td>
+              <button class="btn-icon" onclick="reviewExam('${result.examId}')" title="Review Exam">
+                <i class="fas fa-eye"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      
+      if (studentResults.length === 0) {
+        resultsBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-table">
+              <i class="fas fa-chart-bar"></i>
+              <p>No exam results yet</p>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function loadExamHistory(currentUser, exams, results) {
+      const historyBody = document.getElementById('examHistoryBody');
+      const studentResults = Object.values(results)
+        .filter(result => result.studentId === currentUser.studentId);
+      
+      historyBody.innerHTML = studentResults.map(result => {
+        const exam = exams[result.examId];
+        return `
+          <tr>
+            <td>${exam ? exam.title : 'Unknown Exam'}</td>
+            <td>${exam ? exam.subject : 'Unknown'}</td>
+            <td>
+              <div class="score-value ${getScoreClass(result.score)}">${result.score}%</div>
+            </td>
+            <td>${new Date(result.submittedAt).toLocaleDateString()}</td>
+            <td>
+              <button class="btn-primary btn-sm" onclick="reviewExam('${result.examId}')">
+                <i class="fas fa-search"></i> Review
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateDashboardStats(currentUser, exams, results) {
+      const availableExams = Object.values(exams).filter(exam => {
+        const hasTaken = Object.values(results).some(result => 
+          result.examId === exam.id && result.studentId === currentUser.studentId
+        );
+        return exam.status === 'active' && !hasTaken;
+      }).length;
+      
+      const completedExams = Object.values(results).filter(result => 
+        result.studentId === currentUser.studentId
+      ).length;
+      
+      const studentResults = Object.values(results).filter(result => 
+        result.studentId === currentUser.studentId
+      );
+      const averageScore = studentResults.length > 0 
+        ? Math.round(studentResults.reduce((sum, result) => sum + result.score, 0) / studentResults.length)
+        : 0;
+      
+      document.getElementById('availableExamsCount').textContent = availableExams;
+      document.getElementById('completedExamsCount').textContent = completedExams;
+      document.getElementById('averageScore').textContent = averageScore;
+    }
+
+    function getScoreClass(score) {
+      if (score >= 80) return 'score-excellent';
+      if (score >= 60) return 'score-good';
+      if (score >= 50) return 'score-average';
+      return 'score-poor';
+    }
+
+    function getTimeRemaining(exam) {
+      const now = new Date();
+      const examDateTime = new Date(exam.date + 'T' + exam.startTime);
+      return Math.max(0, examDateTime - now);
+    }
+
+    function reviewExam(examId) {
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const results = JSON.parse(localStorage.getItem('results')) || {};
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      const exam = exams[examId];
+      const result = Object.values(results).find(r => 
+        r.examId === examId && r.studentId === currentUser.studentId
+      );
+      
+      if (!exam || !result) {
+        alert('Exam review not available.');
+        return;
+      }
+      
+      const modal = document.getElementById('examReviewModal');
+      const content = document.getElementById('examReviewContent');
+      
+      document.getElementById('reviewExamTitle').textContent = `Review: ${exam.title}`;
+      
+      content.innerHTML = `
+        <div class="exam-review-header">
+          <div class="review-stats">
+            <div class="stat">
+              <label>Final Score</label>
+              <div class="score ${getScoreClass(result.score)}">${result.score}%</div>
+            </div>
+            <div class="stat">
+              <label>Correct Answers</label>
+              <div class="correct-answers">${result.correctAnswers}/${result.totalQuestions}</div>
+            </div>
+            <div class="stat">
+              <label>Status</label>
+              <div class="status ${result.status.toLowerCase()}">${result.status}</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="questions-review">
+          <h4>Question Review</h4>
+          ${exam.questions.map((question, index) => {
+            const userAnswerIndex = result.userAnswers[index];
+            const userAnswer = userAnswerIndex !== null ? question.options[userAnswerIndex] : 'Not answered';
+            const isCorrect = userAnswer === question.answer;
+            
+            return `
+              <div class="question-review-item ${isCorrect ? 'correct' : 'incorrect'}">
+                <div class="question-header">
+                  <span class="question-number">Q${index + 1}</span>
+                  <span class="result-indicator ${isCorrect ? 'correct' : 'incorrect'}">
+                    <i class="fas fa-${isCorrect ? 'check' : 'times'}"></i>
+                    ${isCorrect ? 'Correct' : 'Incorrect'}
+                  </span>
+                </div>
+                <div class="question-text">${question.question}</div>
+                <div class="answer-comparison">
+                  <div class="answer-item">
+                    <label>Your Answer:</label>
+                    <span class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">${userAnswer}</span>
+                  </div>
+                  ${!isCorrect ? `
+                    <div class="answer-item">
+                      <label>Correct Answer:</label>
+                      <span class="correct-answer">${question.answer}</span>
+                    </div>
+                  ` : ''}
+                </div>
+                ${question.options.map((option, optIndex) => `
+                  <div class="option-review ${option === question.answer ? 'correct-option' : ''} 
+                                       ${option === userAnswer && !isCorrect ? 'wrong-selection' : ''}">
+                    <i class="fas fa-${option === question.answer ? 'check-circle' : 
+                                      option === userAnswer ? 'times-circle' : 'circle'}"></i>
+                    ${option}
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      
+      modal.style.display = 'block';
+    }
+
+    function closeReviewModal() {
+      document.getElementById('examReviewModal').style.display = 'none';
+    }
+
+    function startExam(examId) {
+      // Redirect to exam page or open exam in modal
+      window.location.href = `take-exam.html?examId=${examId}`;
+    }
+
+    function requestNotificationPermission() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

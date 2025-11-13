@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile - LIMKOKWING UNIVERSITY</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .profile-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0 auto 1rem auto;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .profile-header h2 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .profile-header p {
+      color: #666;
+    }
+    
+    .profile-picture-preview {
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    
+    .form-clear-indicator {
+      text-align: center;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-box">
+                    <span>LUCT</span>
+                </div>
+                <div class="logo-text">
+                    <h1>LIMKOKWING UNIVERSITY</h1>
+                    <p>OF CREATIVE TECHNOLOGY - LESOTHO</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="student-dashboard.html">Dashboard</a></li>
+                <li><a href="profile.html" class="active">Edit Profile</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+  </header>
+
+  <!-- Profile Edit Section -->
+  <section class="auth">
+    <div class="container">
+      <div class="profile-container">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">
+              <img id="profilePicturePreview" src="" alt="Profile Picture" style="width: 100%; height: 100%; border-radius: 50%; display: none;">
+              <span id="profileInitial"></span>
+            </div>
+            <h2>Edit Your Profile</h2>
+            <p>Update your personal information</p>
+          </div>
+
+          <form id="profileForm" autocomplete="off">
+            <div class="form-group">
+              <label for="profilePicture">Profile Picture:</label>
+              <input type="file" id="profilePicture" accept="image/*" onchange="previewProfilePicture(this)">
+              <div class="profile-picture-preview">
+                <small>Upload a profile picture (optional)</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profileName">Full Name:</label>
+              <input type="text" id="profileName" required placeholder="Enter your full name" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="profileEmail">Email:</label>
+              <input type="email" id="profileEmail" required placeholder="Enter your email" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="profileUsername">Username:</label>
+              <input type="text" id="profileUsername" readonly disabled autocomplete="off">
+              <small style="color: #666;">Username cannot be changed</small>
+            </div>
+
+            <!-- Student-specific fields -->
+            <div id="studentFields" style="display: none;">
+              <div class="form-group">
+                <label for="profileStudentID">Student ID:</label>
+                <input type="text" id="profileStudentID" readonly disabled autocomplete="off">
+              </div>
+              
+              <div class="form-group">
+                <label for="profileCourse">Course:</label>
+                <select id="profileCourse" required autocomplete="off">
+                  <option value="">Select Your Course</option>
+                  <option value="bscbit">BSCBIT</option>
+                  <option value="bscit">BSCIT</option>
+                  <option value="bscsm">BSCSM</option>
+                  <option value="dit">DIT</option>
+                  <option value="dbit">DBIT</option>
+                  <option value="dmse">DMSE</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="profileDOB">Date of Birth:</label>
+                <input type="date" id="profileDOB" required autocomplete="off">
+              </div>
+            </div>
+
+            <!-- Examiner-specific fields -->
+            <div id="examinerFields" style="display: none;">
+              <div class="form-group">
+                <label for="profileSubject">Subject:</label>
+                <select id="profileSubject" required autocomplete="off">
+                  <option value="">Select Your Subject</option>
+                  <option value="web-design">Web Design</option>
+                  <option value="business-management">Business Management</option>
+                  <option value="business-communication">Business Communication</option>
+                  <option value="algebra-math">Algebra & Mathematics</option>
+                  <option value="programming">Programming</option>
+                  <option value="computer-applications">Computer Applications</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profileAddress">Address:</label>
+              <textarea id="profileAddress" placeholder="Enter your address" rows="3" autocomplete="off"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="profilePhone">Phone Number:</label>
+              <input type="tel" id="profilePhone" placeholder="Enter your phone number" autocomplete="off">
+            </div>
+
+            <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e0e0e0;">
+
+            <h3>Change Password (Optional)</h3>
+            
+            <div class="form-group">
+              <label for="currentPassword">Current Password:</label>
+              <input type="password" id="currentPassword" placeholder="Enter current password" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+              <label for="newPassword">New Password:</label>
+              <input type="password" id="newPassword" placeholder="Enter new password" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm New Password:</label>
+              <input type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="new-password">
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" onclick="updateProfile()" class="btn-primary">Update Profile</button>
+              <button type="button" onclick="goBackToDashboard()" class="btn-secondary">Cancel</button>
+            </div>
+            <div class="form-clear-indicator">
+              Forms are cleared for security when switching pages
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Profile page specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      loadProfileData();
+    });
+    
+    function loadProfileData() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      // Load basic profile data
+      document.getElementById('profileName').value = currentUser.name || '';
+      document.getElementById('profileEmail').value = currentUser.email || '';
+      document.getElementById('profileUsername').value = currentUser.username || '';
+      document.getElementById('profileAddress').value = currentUser.address || '';
+      document.getElementById('profilePhone').value = currentUser.phone || '';
+      
+      // Load role-specific fields
+      if (currentUser.role === 'student') {
+        document.getElementById('studentFields').style.display = 'block';
+        document.getElementById('profileStudentID').value = currentUser.studentId || '';
+        document.getElementById('profileCourse').value = currentUser.course || '';
+        document.getElementById('profileDOB').value = currentUser.dob || '';
+      } else if (currentUser.role === 'examiner') {
+        document.getElementById('examinerFields').style.display = 'block';
+        document.getElementById('profileSubject').value = currentUser.subject || '';
+      }
+      
+      // Load profile picture
+      loadProfilePicture();
+    }
+    
+    function loadProfilePicture() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const profileAvatar = document.getElementById('profileAvatar');
+      const profileInitial = document.getElementById('profileInitial');
+      const profilePicturePreview = document.getElementById('profilePicturePreview');
+      
+      if (currentUser.profilePicture) {
+        profilePicturePreview.src = currentUser.profilePicture;
+        profilePicturePreview.style.display = 'block';
+        if (profileInitial) profileInitial.style.display = 'none';
+      } else {
+        if (profileInitial) {
+          profileInitial.textContent = (currentUser.name || currentUser.username).charAt(0).toUpperCase();
+          profileInitial.style.display = 'flex';
+        }
+        if (profilePicturePreview) profilePicturePreview.style.display = 'none';
+      }
+    }
+    
+    function previewProfilePicture(input) {
+      const file = input.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const profilePicturePreview = document.getElementById('profilePicturePreview');
+          const profileInitial = document.getElementById('profileInitial');
+          
+          profilePicturePreview.src = e.target.result;
+          profilePicturePreview.style.display = 'block';
+          if (profileInitial) profileInitial.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    function updateProfile() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      
+      if (!currentUser) return;
+      
+      const profileName = document.getElementById('profileName');
+      const profileEmail = document.getElementById('profileEmail');
+      const profileAddress = document.getElementById('profileAddress');
+      const profilePhone = document.getElementById('profilePhone');
+      const currentPassword = document.getElementById('currentPassword');
+      const newPassword = document.getElementById('newPassword');
+      const confirmPassword = document.getElementById('confirmPassword');
+      
+      // Basic validation
+      if (!profileName.value.trim()) {
+        alert('Please enter your name');
+        return;
+      }
+      
+      if (!profileEmail.value.trim()) {
+        alert('Please enter your email');
+        return;
+      }
+      
+      // Update basic info
+      users[currentUser.username].name = profileName.value.trim();
+      users[currentUser.username].email = profileEmail.value.trim();
+      users[currentUser.username].address = profileAddress.value.trim();
+      users[currentUser.username].phone = profilePhone.value.trim();
+      
+      // Update role-specific fields
+      if (currentUser.role === 'student') {
+        const profileCourse = document.getElementById('profileCourse');
+        const profileDOB = document.getElementById('profileDOB');
+        
+        if (profileCourse) users[currentUser.username].course = profileCourse.value;
+        if (profileDOB) users[currentUser.username].dob = profileDOB.value;
+      } else if (currentUser.role === 'examiner') {
+        const profileSubject = document.getElementById('profileSubject');
+        
+        if (profileSubject) users[currentUser.username].subject = profileSubject.value;
+      }
+      
+      // Handle password change
+      if (currentPassword.value || newPassword.value || confirmPassword.value) {
+        if (!currentPassword.value) {
+          alert('Please enter your current password to change password');
+          return;
+        }
+        
+        if (currentPassword.value !== users[currentUser.username].password) {
+          alert('Current password is incorrect');
+          return;
+        }
+        
+        if (newPassword.value.length < 6) {
+          alert('New password must be at least 6 characters long');
+          return;
+        }
+        
+        if (newPassword.value !== confirmPassword.value) {
+          alert('New passwords do not match');
+          return;
+        }
+        
+        users[currentUser.username].password = newPassword.value;
+      }
+      
+      // Handle profile picture
+      const profilePictureInput = document.getElementById('profilePicture');
+      if (profilePictureInput && profilePictureInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          users[currentUser.username].profilePicture = e.target.result;
+          saveProfileData(users);
+        };
+        reader.readAsDataURL(profilePictureInput.files[0]);
+      } else {
+        saveProfileData(users);
+      }
+    }
+    
+    function saveProfileData(users) {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      // Update current user data
+      const updatedCurrentUser = { username: currentUser.username, ...users[currentUser.username] };
+      localStorage.setItem('currentUser', JSON.stringify(updatedCurrentUser));
+      
+      alert('Profile updated successfully!');
+    }
+    
+    function goBackToDashboard() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (currentUser.role === 'admin') {
+        window.location.href = 'admin-dashboard.html';
+      } else if (currentUser.role === 'examiner') {
+        window.location.href = 'examiner-dashboard.html';
+      } else {
+        window.location.href = 'student-dashboard.html';
+      }
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - LIMKOKWING UNIVERSITY</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-box">
+                    <span>LUCT</span>
+                </div>
+                <div class="logo-text">
+                    <h1>LIMKOKWING UNIVERSITY</h1>
+                    <p>OF CREATIVE TECHNOLOGY - LESOTHO</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="admin-profile.html">My Profile</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard -->
+  <section class="dashboard">
+    <div class="container">
+      <!-- Quick Stats -->
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalStudents">0</h3>
+            <p>Total Students</p>
+          </div>
+          <a href="#students" class="stat-link">View All</a>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalExaminers">0</h3>
+            <p>Total Examiners</p>
+          </div>
+          <a href="#examiners" class="stat-link">View All</a>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalAdmins">0</h3>
+            <p>System Admins</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalExams">0</h3>
+            <p>Active Exams</p>
+          </div>
+          <a href="#exams" class="stat-link">View All</a>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalResults">0</h3>
+            <p>Exam Results</p>
+          </div>
+          <a href="#results" class="stat-link">View All</a>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Quick Actions -->
+        <div class="card quick-actions">
+          <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+          <div class="action-buttons">
+            <a href="#students" class="action-btn">
+              <i class="fas fa-user-plus"></i>
+              <span>Add Student</span>
+            </a>
+            <a href="#examiners" class="action-btn">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <span>Add Examiner</span>
+            </a>
+            <a href="#exams" class="action-btn">
+              <i class="fas fa-plus-circle"></i>
+              <span>Create Exam</span>
+            </a>
+            <a href="#reports" class="action-btn">
+              <i class="fas fa-chart-pie"></i>
+              <span>View Reports</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card recent-activity">
+          <h2><i class="fas fa-history"></i> Recent Activity</h2>
+          <div class="activity-list" id="recentActivity">
+            <!-- Activity items will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Students Management -->
+        <div class="card" id="students">
+          <div class="card-header">
+            <h2><i class="fas fa-users"></i> Student Management</h2>
+            <button class="btn-primary" onclick="showAddUserModal('student')">
+              <i class="fas fa-plus"></i> Add Student
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Course</th>
+                  <th>Email</th>
+                  <th>Registration Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody">
+                <!-- Students will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Examiners Management -->
+        <div class="card" id="examiners">
+          <div class="card-header">
+            <h2><i class="fas fa-chalkboard-teacher"></i> Examiner Management</h2>
+            <button class="btn-primary" onclick="showAddUserModal('examiner')">
+              <i class="fas fa-plus"></i> Add Examiner
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Subject</th>
+                  <th>Email</th>
+                  <th>Registration Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="examinerTableBody">
+                <!-- Examiners will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Exams Overview -->
+        <div class="card" id="exams">
+          <div class="card-header">
+            <h2><i class="fas fa-file-alt"></i> Exams Overview</h2>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Exam Title</th>
+                  <th>Subject</th>
+                  <th>Date & Time</th>
+                  <th>Duration</th>
+                  <th>Examiner</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminExamTableBody">
+                <!-- Exams will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add User Modal -->
+  <div id="addUserModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add User</h3>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="addUserForm">
+          <div class="form-group">
+            <label for="userRole">Role:</label>
+            <select id="userRole" required>
+              <option value="">Select Role</option>
+              <option value="student">Student</option>
+              <option value="examiner">Examiner</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="userName">Full Name:</label>
+            <input type="text" id="userName" required>
+          </div>
+          <div class="form-group">
+            <label for="userEmail">Email:</label>
+            <input type="email" id="userEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="userUsername">Username:</label>
+            <input type="text" id="userUsername" required>
+          </div>
+          <div class="form-group">
+            <label for="userPassword">Password:</label>
+            <input type="password" id="userPassword" required minlength="6">
+          </div>
+          <div id="studentFields" style="display: none;">
+            <div class="form-group">
+              <label for="userStudentId">Student ID:</label>
+              <input type="text" id="userStudentId" pattern="90[0-9]{7}">
+            </div>
+            <div class="form-group">
+              <label for="userCourse">Course:</label>
+              <select id="userCourse">
+                <option value="">Select Course</option>
+                <option value="bscbit">BSCBIT</option>
+                <option value="bscit">BSCIT</option>
+                <option value="bscsm">BSCSM</option>
+                <option value="dit">DIT</option>
+                <option value="dbit">DBIT</option>
+                <option value="dmse">DMSE</option>
+              </select>
+            </div>
+          </div>
+          <div id="examinerFields" style="display: none;">
+            <div class="form-group">
+              <label for="userSubject">Subject:</label>
+              <select id="userSubject">
+                <option value="">Select Subject</option>
+                <option value="web-design">Web Design</option>
+                <option value="business-management">Business Management</option>
+                <option value="business-communication">Business Communication</option>
+                <option value="algebra-math">Algebra & Mathematics</option>
+                <option value="programming">Programming</option>
+                <option value="computer-applications">Computer Applications</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary">Add User</button>
+            <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Admin Dashboard functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      loadAdminDashboard();
+      initializeModal();
+    });
+
+    function loadAdminDashboard() {
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const results = JSON.parse(localStorage.getItem('results')) || {};
+      
+      // Update stats
+      const stats = {
+        totalStudents: Object.values(users).filter(u => u.role === 'student').length,
+        totalExaminers: Object.values(users).filter(u => u.role === 'examiner').length,
+        totalAdmins: Object.values(users).filter(u => u.role === 'admin').length,
+        totalExams: Object.keys(exams).length,
+        totalResults: Object.keys(results).length
+      };
+      
+      document.getElementById('totalStudents').textContent = stats.totalStudents;
+      document.getElementById('totalExaminers').textContent = stats.totalExaminers;
+      document.getElementById('totalAdmins').textContent = stats.totalAdmins;
+      document.getElementById('totalExams').textContent = stats.totalExams;
+      document.getElementById('totalResults').textContent = stats.totalResults;
+      
+      // Load students table
+      loadStudentsTable();
+      
+      // Load examiners table
+      loadExaminersTable();
+      
+      // Load exams table
+      loadExamsTable();
+      
+      // Load recent activity
+      loadRecentActivity();
+    }
+
+    function loadStudentsTable() {
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      const students = Object.entries(users).filter(([key, user]) => user.role === 'student');
+      
+      const tbody = document.getElementById('studentTableBody');
+      tbody.innerHTML = students.map(([username, student]) => `
+        <tr>
+          <td>${student.studentId || 'N/A'}</td>
+          <td>
+            <div class="user-info">
+              <div class="user-avatar">${(student.name || username).charAt(0).toUpperCase()}</div>
+              <div>
+                <div class="user-name">${student.name || 'N/A'}</div>
+                <div class="user-username">@${username}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="course-badge">${student.course || 'Not Specified'}</span></td>
+          <td>${student.email || 'N/A'}</td>
+          <td>${student.registrationDate ? new Date(student.registrationDate).toLocaleDateString() : 'N/A'}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-icon" onclick="editUser('${username}')" title="Edit">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-icon btn-danger" onclick="deleteUser('${username}')" title="Delete">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function loadExaminersTable() {
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      const examiners = Object.entries(users).filter(([key, user]) => user.role === 'examiner');
+      
+      const tbody = document.getElementById('examinerTableBody');
+      tbody.innerHTML = examiners.map(([username, examiner]) => `
+        <tr>
+          <td>@${username}</td>
+          <td>
+            <div class="user-info">
+              <div class="user-avatar">${(examiner.name || username).charAt(0).toUpperCase()}</div>
+              <div>
+                <div class="user-name">${examiner.name || 'N/A'}</div>
+                <div class="user-subject">${examiner.subject || 'N/A'}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="subject-badge">${examiner.subject || 'Not Specified'}</span></td>
+          <td>${examiner.email || 'N/A'}</td>
+          <td>${examiner.registrationDate ? new Date(examiner.registrationDate).toLocaleDateString() : 'N/A'}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-icon" onclick="editUser('${username}')" title="Edit">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-icon btn-danger" onclick="deleteUser('${username}')" title="Delete">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function loadExamsTable() {
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      
+      const tbody = document.getElementById('adminExamTableBody');
+      tbody.innerHTML = Object.entries(exams).map(([examId, exam]) => {
+        const examiner = users[exam.examiner];
+        return `
+          <tr>
+            <td>
+              <div class="exam-info">
+                <div class="exam-title">${exam.title}</div>
+                <div class="exam-id">ID: ${examId}</div>
+              </div>
+            </td>
+            <td><span class="subject-badge">${exam.subject}</span></td>
+            <td>
+              <div class="datetime-info">
+                <div>${exam.date}</div>
+                <div class="time-slot">${exam.startTime} - ${exam.endTime}</div>
+              </div>
+            </td>
+            <td>${exam.duration} mins</td>
+            <td>${examiner ? examiner.name : exam.examiner}</td>
+            <td><span class="status-badge status-${exam.status}">${exam.status}</span></td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-icon" onclick="viewExam('${examId}')" title="View">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn-icon btn-danger" onclick="deleteExam('${examId}')" title="Delete">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function loadRecentActivity() {
+      const activityList = document.getElementById('recentActivity');
+      // Simulate recent activity
+      const activities = [
+        { type: 'user_registered', message: 'New student registered: John Doe', time: '2 hours ago' },
+        { type: 'exam_created', message: 'New exam created: Web Design Fundamentals', time: '4 hours ago' },
+        { type: 'exam_completed', message: 'Student completed exam: Mathematics Basics', time: '1 day ago' }
+      ];
+      
+      activityList.innerHTML = activities.map(activity => `
+        <div class="activity-item">
+          <div class="activity-icon">
+            <i class="fas fa-${getActivityIcon(activity.type)}"></i>
+          </div>
+          <div class="activity-content">
+            <p>${activity.message}</p>
+            <span class="activity-time">${activity.time}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getActivityIcon(type) {
+      const icons = {
+        'user_registered': 'user-plus',
+        'exam_created': 'file-alt',
+        'exam_completed': 'check-circle'
+      };
+      return icons[type] || 'bell';
+    }
+
+    function initializeModal() {
+      const modal = document.getElementById('addUserModal');
+      const closeBtn = document.querySelector('.close');
+      const userRole = document.getElementById('userRole');
+      
+      closeBtn.onclick = closeModal;
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          closeModal();
+        }
+      };
+      
+      userRole.addEventListener('change', function() {
+        document.getElementById('studentFields').style.display = 
+          this.value === 'student' ? 'block' : 'none';
+        document.getElementById('examinerFields').style.display = 
+          this.value === 'examiner' ? 'block' : 'none';
+      });
+      
+      document.getElementById('addUserForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addNewUser();
+      });
+    }
+
+    function showAddUserModal(role) {
+      const modal = document.getElementById('addUserModal');
+      const userRole = document.getElementById('userRole');
+      
+      userRole.value = role;
+      userRole.dispatchEvent(new Event('change'));
+      
+      modal.style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('addUserModal').style.display = 'none';
+      document.getElementById('addUserForm').reset();
+    }
+
+    function addNewUser() {
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      const formData = new FormData(document.getElementById('addUserForm'));
+      
+      const userData = {
+        password: document.getElementById('userPassword').value,
+        role: document.getElementById('userRole').value,
+        name: document.getElementById('userName').value,
+        email: document.getElementById('userEmail').value,
+        registrationDate: new Date().toISOString()
+      };
+      
+      if (userData.role === 'student') {
+        userData.studentId = document.getElementById('userStudentId').value;
+        userData.course = document.getElementById('userCourse').value;
+      } else if (userData.role === 'examiner') {
+        userData.subject = document.getElementById('userSubject').value;
+        userData.course = document.getElementById('userSubject').value;
+      } else if (userData.role === 'admin') {
+        userData.course = 'Administration';
+      }
+      
+      const username = document.getElementById('userUsername').value;
+      
+      if (users[username]) {
+        alert('Username already exists!');
+        return;
+      }
+      
+      users[username] = userData;
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      showAlert('User added successfully!', 'success');
+      closeModal();
+      loadAdminDashboard();
+    }
+
+    function editUser(username) {
+      alert('Edit user: ' + username);
+      // Implementation for editing user
+    }
+
+    function deleteUser(username) {
+      if (confirm(`Are you sure you want to delete user: ${username}?`)) {
+        const users = JSON.parse(localStorage.getItem('users')) || {};
+        delete users[username];
+        localStorage.setItem('users', JSON.stringify(users));
+        loadAdminDashboard();
+        showAlert('User deleted successfully!', 'success');
+      }
+    }
+
+    function viewExam(examId) {
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const exam = exams[examId];
+      
+      if (exam) {
+        const examDetails = `
+Exam Title: ${exam.title}
+Subject: ${exam.subject}
+Date: ${exam.date}
+Time: ${exam.startTime} - ${exam.endTime}
+Duration: ${exam.duration} minutes
+Questions: ${exam.questions.length}
+Status: ${exam.status}
+        `;
+        alert(examDetails);
+      }
+    }
+
+    function deleteExam(examId) {
+      if (confirm('Are you sure you want to delete this exam?')) {
+        const exams = JSON.parse(localStorage.getItem('exams')) || {};
+        delete exams[examId];
+        localStorage.setItem('exams', JSON.stringify(exams));
+        loadAdminDashboard();
+        showAlert('Exam deleted successfully!', 'success');
+      }
+    }
+
+    function showAlert(message, type) {
+      // Simple alert implementation
+      alert(message);
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

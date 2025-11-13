@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - LIMKOKWING UNIVERSITY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-box">
+                    <span>LUCT</span>
+                </div>
+                <div class="logo-text">
+                    <h1>LIMKOKWING UNIVERSITY</h1>
+                    <p>OF CREATIVE TECHNOLOGY - LESOTHO</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="examiner.html">Examiner</a></li>
+                <li><a href="student.html" class="active">Student</a></li>
+            </ul>
+        </nav>
+    </div>
+  </header>
+
+  <!-- Welcome Back Section (shown when user is logged in) -->
+  <section class="auth" id="welcomeSection" style="display: none;">
+    <div class="container">
+      <div class="auth-container">
+        <div class="form-section">
+          <h2>Welcome Back!</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            You are already logged in as <span id="welcomeUserName" style="font-weight: bold; color: var(--primary);"></span>
+          </p>
+          <div class="form-buttons">
+            <button type="button" onclick="goToDashboard()" class="btn-primary">Go to Dashboard</button>
+            <button type="button" onclick="logout()" class="btn-secondary">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Portal -->
+  <section class="auth" id="studentPortalSection">
+    <div class="container">
+      <div class="auth-container">
+        <!-- Login Form -->
+        <div class="form-section" id="studentLoginSection">
+          <h2>Student Login</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Access your student dashboard
+          </p>
+          <form id="studentLoginForm" autocomplete="off">
+            <div class="form-group">
+              <label for="studentUsername">Username:</label>
+              <input type="text" id="studentUsername" required placeholder="Enter your username" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="studentPassword">Password:</label>
+              <input type="password" id="studentPassword" required placeholder="Enter your password" autocomplete="new-password">
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn-primary">Login as Student</button>
+              <button type="button" id="showStudentRegister" class="btn-secondary">Create New Account</button>
+              <a href="index.html" class="btn-secondary" style="text-decoration: none; text-align: center;">Back to Home</a>
+            </div>
+            <div class="forgot-password">
+              <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="form-section" id="studentRegisterSection" style="display:none;">
+          <h2>Student Registration</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Create your student account
+          </p>
+          <form id="studentRegisterForm" autocomplete="off">
+            <div class="form-group">
+              <label for="regStudentName">Full Name:</label>
+              <input type="text" id="regStudentName" required placeholder="Enter your full name" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regStudentEmail">Email:</label>
+              <input type="email" id="regStudentEmail" required placeholder="Enter your email" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regStudentUsername">Username:</label>
+              <input type="text" id="regStudentUsername" required placeholder="Choose a username" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regStudentPassword">Password:</label>
+              <input type="password" id="regStudentPassword" required placeholder="Create a password (min 6 characters)" minlength="6" autocomplete="new-password">
+              <small style="color: #666;">Password must be at least 6 characters long</small>
+            </div>
+            <div class="form-group">
+              <label for="regStudentID">Student ID:</label>
+              <input type="text" id="regStudentID" required placeholder="Enter 9-digit student ID (starts with 90)" pattern="90[0-9]{7}" title="Must be 9 digits starting with 90" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regStudentCourse">Course:</label>
+              <select id="regStudentCourse" required autocomplete="off">
+                <option value="">Select Your Course</option>
+                <option value="bscbit">BSCBIT</option>
+                <option value="bscit">BSCIT</option>
+                <option value="bscsm">BSCSM</option>
+                <option value="dit">DIT</option>
+                <option value="dbit">DBIT</option>
+                <option value="dmse">DMSE</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regStudentAddress">Address:</label>
+              <textarea id="regStudentAddress" required placeholder="Enter your full address" rows="3" autocomplete="off"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="regStudentDOB">Date of Birth:</label>
+              <input type="date" id="regStudentDOB" required autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regStudentPhone">Phone Number:</label>
+              <input type="tel" id="regStudentPhone" required placeholder="+26650123456 or 50123456" pattern="^(\+?266|0)?[56]\d{7}$" title="Lesotho format: +266 followed by 8 digits starting with 5 or 6" autocomplete="off">
+              <small style="color: #666;">Lesotho format: +26650123456 or 50123456 (must start with 5 or 6)</small>
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn-primary">Register Account</button>
+              <button type="button" id="backToStudentLogin" class="btn-secondary">Back to Login</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

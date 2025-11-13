@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examiner Dashboard - LIMKOKWING UNIVERSITY</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard {
+      padding: 2rem 0;
+      min-height: calc(100vh - 200px);
+    }
+    
+    .dashboard-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .dashboard-header h1 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .dashboard-content {
+      display: grid;
+      gap: 2rem;
+    }
+    
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 0.5rem;
+    }
+    
+    .exam-form {
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    .questions-section {
+      border: 1px solid #e0e0e0;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    
+    .question-item {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--primary);
+    }
+    
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .question-options {
+      display: grid;
+      gap: 0.5rem;
+    }
+    
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    th {
+      background: var(--light);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    
+    tr:hover {
+      background: #f8f9fa;
+    }
+    
+    .dashboard-footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    .logout-btn {
+      background: var(--danger);
+      color: white;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    .logout-btn:hover {
+      background: #c82333;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-right: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-box">
+                    <span>LUCT</span>
+                </div>
+                <div class="logo-text">
+                    <h1>LIMKOKWING UNIVERSITY</h1>
+                    <p>OF CREATIVE TECHNOLOGY - LESOTHO</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="examiner-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="examiner-profile.html">My Profile</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+  </header>
+
+  <!-- Examiner Dashboard -->
+  <section class="dashboard">
+    <div class="container">
+      <div class="dashboard-header">
+        <h1 id="examinerWelcome">Examiner Dashboard</h1>
+        <p>Create and manage examinations for your subject</p>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Create New Exam -->
+        <div class="card">
+          <h2>Create New Exam</h2>
+          <form class="exam-form" id="examForm" autocomplete="off">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="title">Exam Title:</label>
+                <input type="text" id="title" required placeholder="e.g., Final Examination" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="date">Exam Date:</label>
+                <input type="date" id="date" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="startTime">Start Time:</label>
+                <input type="time" id="startTime" required autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="endTime">End Time:</label>
+                <input type="time" id="endTime" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="duration">Duration (minutes):</label>
+                <input type="number" id="duration" required min="5" value="60" autocomplete="off">
+              </div>
+            </div>
+            
+            <!-- Questions Section -->
+            <div class="questions-section">
+              <h3>Exam Questions</h3>
+              <div id="questionsContainer">
+                <!-- Questions will be added here dynamically -->
+              </div>
+              <button type="button" id="addQuestion" class="btn-secondary">Add Question</button>
+            </div>
+
+            <button type="submit" class="btn-primary">Create Exam</button>
+          </form>
+        </div>
+
+        <!-- Manage Exams -->
+        <div class="card">
+          <h2>Your Exams</h2>
+          <div class="table-container">
+            <table class="exam-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Subject</th>
+                  <th>Title</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Duration</th>
+                  <th>Questions</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="examTableBody">
+                <!-- Exams will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Student Submissions -->
+        <div class="card">
+          <h2>Student Submissions</h2>
+          <div class="table-container">
+            <table class="exam-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Student ID</th>
+                  <th>Course</th>
+                  <th>Score</th>
+                  <th>Correct/Total</th>
+                  <th>Status</th>
+                  <th>Date Submitted</th>
+                </tr>
+              </thead>
+              <tbody id="submissionsBody">
+                <!-- Submissions will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Students Who Missed Exams -->
+        <div class="card">
+          <h2>Students Who Missed Exams</h2>
+          <div class="table-container">
+            <table class="exam-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Student ID</th>
+                  <th>Course</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Exam</th>
+                </tr>
+              </thead>
+              <tbody id="missedExamsBody">
+                <!-- Students who missed exams will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-footer">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Examiner Dashboard specific functionality
+    let questionCount = 0;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (currentUser) {
+        document.getElementById('examinerWelcome').textContent = `Welcome, ${currentUser.name || currentUser.username}`;
+        loadExaminerDashboardData();
+      } else {
+        window.location.href = 'examiner.html';
+        return;
+      }
+      
+      // Initialize question management
+      document.getElementById('addQuestion').addEventListener('click', addQuestion);
+      document.getElementById('examForm').addEventListener('submit', createExam);
+      
+      // Add first question by default
+      addQuestion();
+    });
+    
+    function addQuestion() {
+      questionCount++;
+      const questionsContainer = document.getElementById('questionsContainer');
+      const questionDiv = document.createElement('div');
+      questionDiv.className = 'question-item';
+      questionDiv.innerHTML = `
+        <div class="question-header">
+          <h4>Question ${questionCount}</h4>
+          <button type="button" class="btn-danger" onclick="removeQuestion(this)">Remove</button>
+        </div>
+        <div class="form-group">
+          <label>Question:</label>
+          <input type="text" class="question-text" required placeholder="Enter the question">
+        </div>
+        <div class="question-options">
+          <div class="option-item">
+            <input type="radio" name="answer${questionCount}" value="0" required>
+            <input type="text" class="option-text" placeholder="Option 1" required>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="answer${questionCount}" value="1" required>
+            <input type="text" class="option-text" placeholder="Option 2" required>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="answer${questionCount}" value="2" required>
+            <input type="text" class="option-text" placeholder="Option 3" required>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="answer${questionCount}" value="3" required>
+            <input type="text" class="option-text" placeholder="Option 4" required>
+          </div>
+        </div>
+      `;
+      questionsContainer.appendChild(questionDiv);
+    }
+    
+    function removeQuestion(button) {
+      if (document.querySelectorAll('.question-item').length > 1) {
+        button.closest('.question-item').remove();
+        updateQuestionNumbers();
+      } else {
+        alert('You must have at least one question!');
+      }
+    }
+    
+    function updateQuestionNumbers() {
+      const questions = document.querySelectorAll('.question-item');
+      questions.forEach((question, index) => {
+        question.querySelector('h4').textContent = `Question ${index + 1}`;
+      });
+      questionCount = questions.length;
+    }
+    
+    function createExam(e) {
+      e.preventDefault();
+      
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const title = document.getElementById('title').value;
+      const date = document.getElementById('date').value;
+      const startTime = document.getElementById('startTime').value;
+      const endTime = document.getElementById('endTime').value;
+      const duration = document.getElementById('duration').value;
+      
+      if (!title || !date || !startTime || !endTime || !duration) {
+        alert('Please fill in all exam details!');
+        return;
+      }
+      
+      // Collect questions
+      const questions = [];
+      const questionItems = document.querySelectorAll('.question-item');
+      
+      for (let i = 0; i < questionItems.length; i++) {
+        const item = questionItems[i];
+        const questionText = item.querySelector('.question-text').value;
+        const options = Array.from(item.querySelectorAll('.option-text')).map(input => input.value);
+        const answerIndex = Array.from(item.querySelectorAll('input[type="radio"]')).findIndex(radio => radio.checked);
+        
+        // Validate question data
+        if (!questionText.trim()) {
+          alert(`Please enter text for Question ${i + 1}`);
+          return;
+        }
+        
+        for (let j = 0; j < options.length; j++) {
+          if (!options[j].trim()) {
+            alert(`Please enter all options for Question ${i + 1}`);
+            return;
+          }
+        }
+        
+        if (answerIndex === -1) {
+          alert(`Please select the correct answer for Question ${i + 1}`);
+          return;
+        }
+        
+        questions.push({
+          id: i + 1,
+          question: questionText,
+          options: options,
+          answer: options[answerIndex]
+        });
+      }
+      
+      if (questions.length === 0) {
+        alert('Please add at least one question!');
+        return;
+      }
+      
+      // Save exam
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const examId = `${currentUser.subject}-${Date.now()}`;
+      
+      exams[examId] = {
+        id: examId,
+        title: title,
+        subject: currentUser.subject,
+        date: date,
+        startTime: startTime,
+        endTime: endTime,
+        duration: parseInt(duration),
+        examiner: currentUser.username,
+        questions: questions,
+        status: 'active',
+        created: new Date().toISOString()
+      };
+      
+      localStorage.setItem('exams', JSON.stringify(exams));
+      
+      // Notify students
+      notifyStudentsAboutNewExam(exams[examId]);
+      
+      alert('Exam created successfully! Students have been notified.');
+      document.getElementById('examForm').reset();
+      document.getElementById('questionsContainer').innerHTML = '';
+      questionCount = 0;
+      addQuestion();
+      loadExaminerDashboardData();
+    }
+
+    function notifyStudentsAboutNewExam(exam) {
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      const notifications = JSON.parse(localStorage.getItem('notifications')) || {};
+      
+      const students = Object.entries(users).filter(([username, user]) => user.role === 'student');
+      
+      students.forEach(([username, student]) => {
+        if (!notifications[username]) {
+          notifications[username] = [];
+        }
+        
+        const notification = {
+          id: 'notif-' + Date.now(),
+          type: 'exam_created',
+          title: 'New Exam Available: ' + exam.title,
+          message: `A new exam "${exam.title}" for ${exam.subject} is now available. Exam date: ${exam.date} from ${exam.startTime} to ${exam.endTime}`,
+          examId: exam.id,
+          timestamp: new Date().toISOString(),
+          read: false
+        };
+        
+        notifications[username].unshift(notification);
+      });
+      
+      localStorage.setItem('notifications', JSON.stringify(notifications));
+    }
+    
+    function loadExaminerDashboardData() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const results = JSON.parse(localStorage.getItem('results')) || {};
+      const users = JSON.parse(localStorage.getItem('users')) || {};
+      
+      if (!currentUser) return;
+      
+      // Load examiner's exams
+      const examTableBody = document.getElementById('examTableBody');
+      const examinerExams = Object.entries(exams).filter(([key, exam]) => exam.examiner === currentUser.username);
+      
+      examTableBody.innerHTML = examinerExams.map(([examKey, exam], index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${exam.subject}</td>
+          <td>${exam.title}</td>
+          <td>${exam.date}</td>
+          <td>${exam.startTime} - ${exam.endTime}</td>
+          <td>${exam.duration} mins</td>
+          <td>${exam.questions.length}</td>
+          <td>
+            <button class="btn-secondary" onclick="viewExam('${examKey}')">View</button>
+            <button class="btn-danger" onclick="deleteExam('${examKey}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+
+      if (examinerExams.length === 0) {
+        examTableBody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 2rem; color: #666;">
+              No exams created yet. Create your first exam above.
+            </td>
+          </tr>
+        `;
+      }
+      
+      // Load submissions
+      const submissionsBody = document.getElementById('submissionsBody');
+      const examinerResults = Object.values(results).filter(result => 
+        examinerExams.some(([examKey]) => examKey === result.examId)
+      );
+      
+      submissionsBody.innerHTML = examinerResults.map(result => {
+        const exam = exams[result.examId];
+        return `
+          <tr>
+            <td>${result.studentName}</td>
+            <td>${result.studentId}</td>
+            <td>${result.course}</td>
+            <td>${result.score}%</td>
+            <td>${result.correctAnswers}/${result.totalQuestions}</td>
+            <td>${result.status}</td>
+            <td>${new Date(result.submittedAt).toLocaleDateString()}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (examinerResults.length === 0) {
+        submissionsBody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
+              No student submissions yet.
+            </td>
+          </tr>
+        `;
+      }
+      
+      // Load missed exams
+      const missedExamsBody = document.getElementById('missedExamsBody');
+      const allStudents = Object.values(users).filter(user => user.role === 'student');
+      
+      let missedStudentsData = [];
+      
+      examinerExams.forEach(([examKey, exam]) => {
+        const examResults = Object.values(results).filter(result => result.examId === examKey);
+        const submittedStudentIds = examResults.map(result => result.studentId);
+        
+        const missedStudents = allStudents.filter(student => 
+          !submittedStudentIds.includes(student.studentId)
+        );
+        
+        missedStudents.forEach(student => {
+          missedStudentsData.push({
+            student: student,
+            exam: exam
+          });
+        });
+      });
+      
+      missedExamsBody.innerHTML = missedStudentsData.map(item => `
+        <tr>
+          <td>${item.student.name}</td>
+          <td>${item.student.studentId}</td>
+          <td>${item.student.course}</td>
+          <td>${item.student.email}</td>
+          <td>${item.student.phone}</td>
+          <td>${item.exam.title}</td>
+        </tr>
+      `).join('');
+
+      if (missedStudentsData.length === 0) {
+        missedExamsBody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
+              All students have submitted their exams.
+            </td>
+          </tr>
+        `;
+      }
+    }
+    
+    function viewExam(examKey) {
+      const exams = JSON.parse(localStorage.getItem('exams')) || {};
+      const exam = exams[examKey];
+      
+      if (exam) {
+        const examDetails = `
+Exam Title: ${exam.title}
+Subject: ${exam.subject}
+Date: ${exam.date}
+Time: ${exam.startTime} - ${exam.endTime}
+Duration: ${exam.duration} minutes
+Questions: ${exam.questions.length}
+
+Questions:
+${exam.questions.map((q, index) => 
+  `${index + 1}. ${q.question}
+   Options: ${q.options.join(', ')}
+   Correct Answer: ${q.answer}
+  `
+).join('\n')}
+        `;
+        alert(examDetails);
+      }
+    }
+    
+    function deleteExam(examKey) {
+      if (confirm('Are you sure you want to delete this exam? This action cannot be undone.')) {
+        const exams = JSON.parse(localStorage.getItem('exams')) || {};
+        delete exams[examKey];
+        localStorage.setItem('exams', JSON.stringify(exams));
+        loadExaminerDashboardData();
+        alert('Exam deleted successfully!');
+      }
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

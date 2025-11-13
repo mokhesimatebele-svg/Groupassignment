@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - LIMKOKWING UNIVERSITY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-box">
+                    <span>LUCT</span>
+                </div>
+                <div class="logo-text">
+                    <h1>LIMKOKWING UNIVERSITY</h1>
+                    <p>OF CREATIVE TECHNOLOGY - LESOTHO</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin.html" class="active">Admin</a></li>
+                <li><a href="examiner.html">Examiner</a></li>
+                <li><a href="student.html">Student</a></li>
+            </ul>
+        </nav>
+    </div>
+  </header>
+
+  <!-- Welcome Back Section (shown when user is logged in) -->
+  <section class="auth" id="welcomeSection" style="display: none;">
+    <div class="container">
+      <div class="auth-container">
+        <div class="form-section">
+          <h2>Welcome Back!</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            You are already logged in as <span id="welcomeUserName" style="font-weight: bold; color: var(--primary);"></span>
+          </p>
+          <div class="form-buttons">
+            <button type="button" onclick="goToDashboard()" class="btn-primary">Go to Dashboard</button>
+            <button type="button" onclick="logout()" class="btn-secondary">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Portal -->
+  <section class="auth" id="adminPortalSection">
+    <div class="container">
+      <div class="auth-container">
+        <!-- Login Form -->
+        <div class="form-section" id="adminLoginSection">
+          <h2>Admin Login</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Access the administration panel
+          </p>
+          <form id="adminLoginForm" autocomplete="off">
+            <div class="form-group">
+              <label for="adminUsername">Username:</label>
+              <input type="text" id="adminUsername" required placeholder="Enter admin username" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Password:</label>
+              <input type="password" id="adminPassword" required placeholder="Enter admin password" autocomplete="new-password">
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn-primary">Login as Admin</button>
+              <button type="button" id="showAdminRegister" class="btn-secondary">Register as Admin</button>
+              <a href="index.html" class="btn-secondary" style="text-decoration: none; text-align: center;">Back to Home</a>
+            </div>
+            <div class="forgot-password">
+              <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="form-section" id="adminRegisterSection" style="display:none;">
+          <h2>Admin Registration</h2>
+          <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+            Create new admin account
+          </p>
+          <form id="adminRegisterForm" autocomplete="off">
+            <div class="form-group">
+              <label for="regAdminName">Full Name:</label>
+              <input type="text" id="regAdminName" required placeholder="Enter your full name" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regAdminEmail">Email:</label>
+              <input type="email" id="regAdminEmail" required placeholder="Enter your email" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regAdminUsername">Username:</label>
+              <input type="text" id="regAdminUsername" required placeholder="Choose a username" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="regAdminPassword">Password:</label>
+              <input type="password" id="regAdminPassword" required placeholder="Create a password (min 6 characters)" minlength="6" autocomplete="new-password">
+              <small style="color: #666;">Password must be at least 6 characters long</small>
+            </div>
+            <div class="form-group">
+              <label for="regAdminAddress">Address:</label>
+              <textarea id="regAdminAddress" placeholder="Enter your address" rows="3" autocomplete="off"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="regAdminPhone">Phone Number:</label>
+              <input type="tel" id="regAdminPhone" placeholder="+26650123456 or 50123456" pattern="^(\+?266|0)?[56]\d{7}$" title="Lesotho format: +266 followed by 8 digits starting with 5 or 6" autocomplete="off">
+              <small style="color: #666;">Lesotho format: +26650123456 or 50123456 (must start with 5 or 6)</small>
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn-primary">Register as Admin</button>
+              <button type="button" id="backToAdminLogin" class="btn-secondary">Back to Login</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
